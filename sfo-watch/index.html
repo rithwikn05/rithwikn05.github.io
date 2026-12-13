@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFO Watch</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d10; }
+  /* Narrow pane: stream on top, radar below, each half the height.
+     Wide pane: side by side, radar left, stream right, each half the width.
+     The YouTube player letterboxes the stream to fit its half. */
+  .wrap { display: flex; flex-direction: column; height: 100%; }
+  .video, .radar { flex: 1 1 0; min-height: 0; min-width: 0; }
+  @media (min-width: 1100px) {
+    .wrap { flex-direction: row; }
+    .radar { order: -1; }
+  }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .radar { position: relative; }
+  #reload { position: absolute; left: 8px; top: 8px; z-index: 1; width: 30px; height: 30px;
+    border: 0; border-radius: 6px; background: #000a; color: #fff; font-size: 18px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- The same two feeds webcamtaxi's SFO cam page embeds. -->
+  <div class="video">
+    <iframe src="https://www.youtube.com/embed/live_stream?channel=UClONWXOnZqm8lPKTNqvi2og&autoplay=1&mute=1"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin" title="SFO landings live stream"></iframe>
+  </div>
+  <div class="radar">
+    <button id="reload" title="Reload the radar">↻</button>
+    <iframe id="radar" src="https://www.airnavradar.com/?widget=1&z=12&hideAirportCard=true&airport=KSFO"
+      title="AirNav radar around SFO"></iframe>
+  </div>
+</div>
+<script>
+  // AirNav's map can come up blank when the pane loads or sits hidden in the
+  // background, so reload it whenever the page comes back into view.
+  const radar = document.getElementById('radar')
+  const reloadRadar = () => { radar.src = radar.src }
+  document.getElementById('reload').onclick = reloadRadar
+  let hiddenAt = 0
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now()
+    else if (hiddenAt && Date.now() - hiddenAt > 3000) reloadRadar()
+  })
+</script>
+</body>
+</html>
