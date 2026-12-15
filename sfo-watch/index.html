@@ -25,7 +25,7 @@
 <div class="wrap">
   <!-- The same two feeds webcamtaxi's SFO cam page embeds. -->
   <div class="video">
-    <iframe src="https://www.youtube.com/embed/live_stream?channel=UClONWXOnZqm8lPKTNqvi2og&autoplay=1&mute=1"
+    <iframe id="video" src="https://www.youtube.com/embed/live_stream?channel=UClONWXOnZqm8lPKTNqvi2og&autoplay=1&mute=1&enablejsapi=1"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin" title="SFO landings live stream"></iframe>
   </div>
@@ -46,6 +46,28 @@
     if (document.hidden) hiddenAt = Date.now()
     else if (hiddenAt && Date.now() - hiddenAt > 3000) reloadRadar()
   })
+
+  // The channel runs its 24/7 cam as a series of live videos. When one ends,
+  // the player keeps showing it as ended, so reload the embed, which always
+  // points at whatever is live now. Checked every two minutes; a stream you
+  // paused is left alone.
+  const video = document.getElementById('video')
+  const reloadVideo = () => { video.src = video.src }
+  let player
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('video', {
+      events: {
+        onStateChange: e => { if (e.data === YT.PlayerState.ENDED) setTimeout(reloadVideo, 30000) },
+        onError: () => setTimeout(reloadVideo, 60000),
+      },
+    })
+  }
+  setInterval(() => {
+    const state = player?.getPlayerState?.()
+    // -1 unstarted, 0 ended, 5 cued: nothing is playing, so pick up the current stream.
+    if (state === -1 || state === 0 || state === 5) reloadVideo()
+  }, 120000)
 </script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
