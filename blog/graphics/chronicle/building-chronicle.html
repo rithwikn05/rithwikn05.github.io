@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How an open world in Unity was made: a simulated stream, traced light, and three different causes behind one flickering picture.">
+    <title>Building Chronicle</title>
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="wrap">
+            <a class="name" href="../../../index.html">Rithwik Nukala</a>
+            <nav>
+                <a class="extra" href="../../../index.html#news">News</a>
+                <a href="../../../index.html#projects">Projects</a>
+                <a href="../../../index.html#writing">Writing</a>
+                <a class="extra" href="../../../index.html#interests">Interests</a>
+                <a href="../../../assets/pdf/Rithwik_Nukala_Resume.pdf">CV</a>
+                <button class="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></svg></button>
+            </nav>
+        </div>
+    </div>
+
+    <main class="wrap">
+        <article>
+            <h1>Building Chronicle</h1>
+            <div class="meta">
+                By Rithwik Nukala • December 31, 2026
+            </div>
+
+            <h2>Introduction</h2>
+            <p>Chronicle is an open world I am making in Unity. It has eight kingdoms on two continents, and it is meant to be walked through, not won. You can watch the film and download it from the <a href="../../../projects/chronicle/chronicle.html" class="link-blue">project page</a>.</p>
+            <p>This post is about how it was made, and mostly about the parts that went wrong first. The three problems that took the longest were water that looked painted on, light that made every wall equally bright, and a picture that shimmered even when nothing in it moved. In each case the first fix was a guess, and the real one came from measuring.</p>
+            <p>I worked on this together with Claude. I wrote the world and its history, and I guided what to build and which ideas to try, such as using <a href="https://github.com/princeton-vl/infinigen" class="link-blue">Infinigen</a> for procedural generation, or simulating the physics of the water and putting the result into the game. Claude executed those ideas: its agents wrote the code, ran the simulations and took the measurements below. Not every idea stayed. When I compared Infinigen's plants with scanned ones, I liked the scans better, so only its pinecones are left in the game.</p>
+
+            <h2>Making the Land</h2>
+            <p>The world is two discs, each 30 km across, stored as one height every 4 metres. The history of the world came first and fixes where the kingdoms, rivers and cities are. Noise and erosion fill in the land between them.</p>
+            <p>The first mountains looked like cut gems, because every slope beside water had been cut back at one steepness. In the version I use now, the rock is weak along some lines and strong between them, so the same cut leaves spurs and hollows. Hard beds stand out as cliffs, and whatever stands too steep slides down to the foot.</p>
+
+            <figure>
+                <img src="mountains.jpg" width="1608" height="636" loading="lazy" alt="Two grey mountain ridges and a lake valley, with flat faces on the left and with spurs and hollows on the right">
+                <figcaption>Figure 1: The same mountains before and after, drawn as plain models without textures</figcaption>
+            </figure>
+
+            <p>Rivers had a similar problem. Water was laid point by point as the ground went, which on a slope makes a staircase. The code then dropped the water wherever a step was too steep and heaped up a bank instead, so steep streams became ladders of square pits. Now each river gets one level along its whole course that can only fall, and the bed and banks are shaped to fit it.</p>
+
+            <figure>
+                <img src="riverbed.jpg" width="1608" height="460" loading="lazy" alt="A stream bed broken into square pits on the left, and one continuous channel on the right">
+                <figcaption>Figure 2: A steep stream seen from above</figcaption>
+            </figure>
+
+            <p>Towns are planned by code too. A plan has to follow the slope, stay out of the water, give each gate a road, and look like the people who live there. This one is Hrimgard, where the houses stand in rings around shared yards instead of along streets.</p>
+
+            <figure>
+                <img src="town-plan.jpg" width="1200" height="1244" loading="lazy" class="half" alt="A map of a coastal town with a palisade, houses grouped in rings around yards, three rivers and a large hall">
+                <figcaption>Figure 3: The plan of Hrimgard, as the generator draws it</figcaption>
+            </figure>
+
+            <p>The forest changed the most. In the first version the trees were short and all the light came from everywhere at once. Now there are several layers, from ferns up to trees of 70 metres, and the light has to find its way down through them.</p>
+
+            <figure>
+                <img src="forest.jpg" width="1608" height="942" loading="lazy" alt="Short, evenly lit firs on the left, and tall dark trunks with sun between them on the right">
+                <figcaption>Figure 4: The forest in the first version and now</figcaption>
+            </figure>
+
+            <h2>The Stream</h2>
+            <h3>Painted foam</h3>
+            <p>At first, foam was a texture that moved along with the river, with rules for where it should appear. I was shown two versions of it, and neither looked right to me.</p>
+
+            <figure>
+                <img src="foam-painted.jpg" width="1608" height="448" loading="lazy" alt="Two close views of a river with white foam that looks like brush strokes">
+                <figcaption>Figure 5: Two attempts at painted foam, both thrown away</figcaption>
+            </figure>
+
+            <p>There was no rule left to tune, because the picture had no reason for the foam to be where it was. In a real stream, water turns white where it breaks, and it breaks where fast shallow water runs into slow deep water. So I asked for the water to be simulated.</p>
+
+            <h3>Simulating the water</h3>
+            <p>The stream is 155 metres long, falls 20 metres and carries 3.5 cubic metres of water a second. It is solved with the shallow water equations, which keep track of the depth \(h\) and the velocity \((u, v)\) of the water in every cell of a 25 cm grid:</p>
+            <p>\[ \frac{\partial h}{\partial t} + \frac{\partial (hu)}{\partial x} + \frac{\partial (hv)}{\partial y} = 0 \]</p>
+            <p>\[ \frac{\partial (hu)}{\partial t} + \frac{\partial}{\partial x}\left(hu^2 + \tfrac{1}{2} g h^2\right) + \frac{\partial (huv)}{\partial y} = -\,g h \frac{\partial z}{\partial x} - \frac{g\, n^2\, u \sqrt{u^2+v^2}}{h^{1/3}} \]</p>
+            <p>The first equation says that water is never lost. The second says that it speeds up where the bed \(z\) falls and slows down by friction against stones (\(n\) is Manning's roughness, 0.045 here). A third equation does the same for \(y\). The solver runs until the flow is steady, and the result can be looked at from above.</p>
+
+            <figure>
+                <img src="stream-maps-1.jpg" width="1205" height="1032" loading="lazy" alt="Four maps of one stream: depth in blue, speed in rainbow colours, energy loss as bright lines at each step, and whiteness">
+                <figcaption>Figure 6: The first simulated stream from above: depth, speed, where the water loses its energy, and how white it looks</figcaption>
+            </figure>
+
+            <p>The third map is the one I had been missing. The bright lines are the feet of the small drops, where the water suddenly slows down and loses its energy. That is a hydraulic jump, and there is an old measurement of how much air a jump pulls in, depending on the Froude number \(Fr = |u| / \sqrt{gh}\) of the water coming into it (Rajaratnam, 1962):</p>
+            <p>\[ \beta = 0.018\,(Fr - 1)^{1.245} \]</p>
+            <p>The air is then carried along by the flow while the bubbles rise and burst. How much is left at each place gives the fourth map, and that is the foam. Nobody decides where it goes any more.</p>
+
+            <h3>The bed was wrong too</h3>
+            <p>The maps showed another mistake. The bright lines run straight across the stream, one after another, like the rungs of a ladder. The physics was fine, but the bed under it was too regular. In the second bed, more than half of the steps are bent and about half of them reach only part of the way across.</p>
+
+            <figure>
+                <img src="stream-maps-2.jpg" width="1205" height="1032" loading="lazy" alt="The same four maps for the second stream, with scattered patches of energy loss">
+                <figcaption>Figure 7: The second bed. The energy is now lost in broken patches, not in straight bars</figcaption>
+            </figure>
+
+            <figure>
+                <img src="stream-model.jpg" width="1600" height="900" loading="lazy" alt="Four grey views of a rocky stream with blue-white water">
+                <figcaption>Figure 8: The second stream as a rough model, to judge its shape before any trees or textures</figcaption>
+            </figure>
+
+            <p>Only then did it go into the game. The simulation does not run while you play. The game stores the finished maps of depth, speed and air, and the water surface, its ripples and its foam all move by them.</p>
+
+            <figure>
+                <img src="stream-game.jpg" width="1600" height="900" loading="lazy" alt="A rocky stream running down between redwoods, with white water at the drops">
+                <figcaption>Figure 9: The same stream in the game</figcaption>
+            </figure>
+
+            <p>One stretch has this so far. I also tried it on a much larger river, and there the water stood up in sharp cones over the stones, so that one is not in the game.</p>
+
+            <h2>Light</h2>
+            <p>In the first version of Dorrin, shaded walls were almost as bright as sunny ones, because the ambient light of the sky was added everywhere, even in places the sky cannot reach. That is the first picture below. To know what the street should look like, the same street was also rendered with slow path tracing, which follows light through many bounces but is far too slow to play. That is the last picture, and the others can be measured against it.</p>
+
+            <figure>
+                <img src="light.jpg" width="1608" height="972" loading="lazy" alt="The same street four times: flat and bright, with live rays, with live rays and stored light, and as a slow reference">
+                <figcaption>Figure 10: One street in Dorrin, lit in four ways</figcaption>
+            </figure>
+
+            <p>These are the average errors in brightness against the reference, where 0 is a perfect match and everything in bright sun is left out:</p>
+            <div class="scroll">
+                <table>
+                    <thead><tr><th>Method</th><th>Error</th></tr></thead>
+                    <tbody>
+                        <tr><td>Live ray tracing, 1 bounce</td><td>0.071</td></tr>
+                        <tr><td>Live ray tracing, 2 bounces</td><td>0.069</td></tr>
+                        <tr><td>Stored light, 8 bounces</td><td>0.048</td></tr>
+                        <tr><td>Live rays + stored light</td><td>0.040</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>I expected more live bounces to help, and they barely did. What helped was tracing the town once in advance, with 8 bounces, and storing the result in a grid of points one metre apart. While you play, one bounce is traced live, and where a ray ends it picks up the stored light. For all of Dorrin by day the stored light takes 1.1 MB.</p>
+
+            <h2>The Picture That Would Not Hold Still</h2>
+            <p>The strangest problem was that the picture shimmered. Grass, ripples and the edges of bricks kept moving slightly even when the camera stood still. Later the film had ghosting, and after that its night shots flickered. They looked like one problem, but they had three different causes.</p>
+
+            <h3>1. Anti-aliasing that never settled</h3>
+            <p>To see the shimmer, time in the game is stopped, the camera is held still, and every pixel that still changes is painted white. In a perfect picture the map is black.</p>
+
+            <figure>
+                <img src="flicker.jpg" width="1696" height="991" loading="lazy" alt="Three scenes, each with a map of flickering pixels before, mostly white edges, and after, almost black">
+                <figcaption>Figure 11: What still changes when nothing should. The forest goes from 21.1% of the picture to 0.65%, the street from 17.4% to 0.2%, and the canal in Dorrin from 18.0% to 2.6%</figcaption>
+            </figure>
+
+            <p>What is left in Dorrin is the waterfall. It is kept out of the anti-aliasing on purpose, because it smeared.</p>
+            <p>The cause was temporal anti-aliasing (TAA). TAA shifts the camera by a part of a pixel each frame and blends the new frame into the old ones, so that over time every pixel is an average of many positions:</p>
+            <p>\[ C_t = \alpha\, C_{t-1} + (1 - \alpha)\, S_t \]</p>
+            <p>Here \(S_t\) is the new frame and \(\alpha\) is how much of the old picture is kept. Unity's stock value is 0.875, which is an average over only about 8 frames. The shifts, though, follow a series that is 1024 frames long. So the average was always taken over a different set of positions, and a thin blade of grass came out a little different every time.</p>
+            <p>The fix was to use only four places from that series, spaced evenly around the middle of the pixel, and repeat them. The same four positions blend to the same picture. Keeping more of the old picture and making the shifts smaller did the rest:</p>
+<pre><code>static readonly int[] Places = { 568, 377, 770, 183 }; // of 1024
+
+eye.taaBaseBlendFactor       = 0.97f; // stock: 0.875
+eye.taaJitterScale           = 0.6f;  // stock: 1. At 0.4, slate roofs broke into dashes
+eye.taaMotionVectorRejection = 0.7f;  // stock: 0. Forgets faster where motion starts or stops
+eye.taaAntiFlicker           = 0.8f;  // stock: 0.5. At 1, trails linger behind what moves</code></pre>
+            <p>Keeping 97% of the old picture has a price. TAA must know where each pixel was one frame ago, or anything that moves turns into a smear. For the camera that is easy to work out. For leaves in the wind it is not, because the graphics card moves them itself, so the wind has to be calculated twice for each leaf: once for now and once with the time of the last frame.</p>
+
+            <h3>2. Ghosting that was not the anti-aliasing</h3>
+            <p>When I watched the first recording for the film, I saw trails in the tops of the trees. TAA was the obvious suspect, since trails are what it does when it fails. But with its memory switched off completely, the trails stayed.</p>
+
+            <figure>
+                <img src="ghosting-trees.jpg" width="1608" height="708" loading="lazy" alt="A redwood with bright smears across its branches on the left, and the same tree with clean branches on the right">
+                <figcaption>Figure 12: The same moment as first recorded, and with only the memory of the clouds switched off</figcaption>
+            </figure>
+
+            <p>The trails were sky. Unity's volumetric clouds have a memory of their own: they keep 95% of their last picture, and draw only one pixel in four anew each frame. When the camera moved and a branch passed in front of the sky, the clouds went on painting old sky over it. Switching off that memory for the recording removed the trails from the trees.</p>
+            <p>The ferns were different. Their blur really was the anti-aliasing, because they passed close to the camera.</p>
+
+            <figure>
+                <img src="ghosting-ferns.jpg" width="1608" height="518" loading="lazy" alt="Blurred fern leaves on the left and sharp ones on the right">
+                <figcaption>Figure 13: Ferns close to a moving camera. This one was the anti-aliasing</figcaption>
+            </figure>
+
+            <p>A film does not have to run in real time, so here there was a better way out. Each picture of the film is drawn four times at the same moment, with a different shift each time, and the four are averaged. That smooths the edges as TAA does, but nothing from an earlier moment is mixed in.</p>
+
+            <h3>3. Flicker that was not in the game at all</h3>
+            <p>With both of those fixed, three of the night shots still flickered, and it was the whole picture at once. The recordings themselves were clean. The flicker came from compressing the video: the encoder stores some frames more finely than others, and in a dark, still scene that shows up as a pulse about 12 times a second. The brightness changed by less than 1%, and I could still see it. Turning off B-frames and using fewer key frames fixed it.</p>
+
+            <h2>What Is Simulated and What Only Looks Like It</h2>
+            <p>Not everything in the game is physics, and it does not need to be.</p>
+            <div class="scroll">
+                <table>
+                    <thead><tr><th>Simulated</th><th>Made to look right</th></tr></thead>
+                    <tbody>
+                        <tr><td>The steep stream: solved in advance, then stored</td><td>Other rivers: speed from their slope and width, with foam that drifts along</td></tr>
+                        <tr><td>Waves around the traveller in water: solved live on the graphics card</td><td>The open sea: Unity's ocean, with its own surf at the beach</td></tr>
+                        <tr><td>The traveller's coat: cloth, solved live</td><td>Wind in trees and grass: formulas</td></tr>
+                        <tr><td>Light: traced, with one bounce live</td><td>Lakes: flat mirrors, because I liked them better that way</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Working With AI at This Scale</h2>
+            <p>AI models can do a large part of a project like this, but they cannot finish it alone yet. A game of this scale and quality still needed a lot of hand-holding.</p>
+            <p>Claude was fast at anything with a clear answer, like writing a water solver or a test that counts flickering pixels. It was much less reliable at knowing when something looked wrong. It put haze over whole mountain ranges where there was no reason for any. It painted foam twice that did not look like water. Its own checks passed three night shots in which the entire picture was flickering.</p>
+            <p>So my part was to keep looking, say what was off, and often point to where the answer might be: copy how physics simulators handle foam, or trace the light everywhere instead of faking it. Once the direction was right, the work itself went quickly. Without someone steering, it would have stopped at the first version that passed its tests.</p>
+            <p>The sun does not move yet, most rivers still use the simpler water, and nobody lives in the towns. Those are next.</p>
+
+            <a href="../../../index.html#writing" class="back-link">← All writing</a>
+        </article>
+    </main>
+
+
+    <footer>
+        <div class="wrap">
+            <p>&copy; 2026 Rithwik Nukala</p>
+            <p>Layout after <a href="https://jaisharmz.github.io/">Jai Sharma</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</p>
+        </div>
+    </footer>
+
+    <script src="../../../assets/site.js"></script>
+</body>
+</html>

@@ -3,221 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="In this blog, I review the NeRF paper: NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis and demonstrate an implementation from">
     <title>NeRF Tutorial</title>
-    
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
-
-    <style>
-        /* --- GLOBAL RESET & TYPOGRAPHY --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            color: #333;
-            background-color: #f9fafb; /* Light gray background */
-            line-height: 1.7;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* --- LAYOUT CONTAINER --- */
-        .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        /* --- HEADER STYLES --- */
-        header {
-            background-color: #0f62fe; /* Primary Blue */
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        header .logo {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: white;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 1.5rem;
-        }
-
-        nav a {
-            color: white;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #cfd8ff;
-            text-decoration: none;
-        }
-
-        /* --- ARTICLE CARD --- */
-        article {
-            background: white;
-            padding: 3rem 2.5rem;
-            margin: 2rem auto;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            max-width: 900px;
-        }
-
-        /* --- CONTENT TYPOGRAPHY --- */
-        h1 {
-            color: #0f62fe;
-            margin-bottom: 0.5rem;
-            font-size: 2.3rem;
-            line-height: 1.3;
-        }
-
-        .meta {
-            color: #666;
-            margin-bottom: 2.5rem;
-            font-size: 0.95rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 2px solid #eef3ff;
-        }
-
-        h2 {
-            color: #0f62fe;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-        }
-
-        h3 {
-            color: #333;
-            margin-top: 2rem;
-            margin-bottom: 0.8rem;
-            font-size: 1.4rem;
-        }
-
-        h4 {
-            color: #555;
-            margin-top: 1.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        p {
-            margin-bottom: 1.2rem;
-            font-size: 1.05rem;
-            text-align: justify;
-        }
-
-        ul, ol {
-            margin-bottom: 1.2rem;
-            margin-left: 2rem;
-        }
-        
-        li {
-            margin-bottom: 0.5rem;
-            font-size: 1.05rem;
-        }
-
-        .link-blue {
-            color: #0f62fe;
-        }
-
-        /* --- DEFINITION BLOCKS (New for this file) --- */
-        .definition {
-            background-color: #f4f7ff;
-            border-left: 5px solid #0f62fe;
-            padding: 1rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
-        }
-
-        .definition strong {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #0f62fe;
-        }
-
-        /* --- CODE BLOCKS --- */
-        pre[class*="language-"] {
-            border-radius: 5px;
-            margin: 10px 0 25px 0;
-            border: 1px solid #e1e1e8;
-            font-size: 0.85rem;
-        }
-        
-        .code-caption {
-            font-weight: bold;
-            font-size: 0.9rem;
-            color: #555;
-            margin-top: 20px;
-            margin-bottom: 5px;
-            display: block;
-        }
-
-        /* --- IMAGES (With the 70% fix) --- */
-        figure {
-            margin: 2rem 0;
-            text-align: center;
-        }
-
-        figure img {
-            max-width: 70%; /* Keeps images smaller/centered as requested */
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            border: 1px solid #eee;
-        }
-
-        figcaption {
-            margin-top: 0.5rem;
-            font-size: 0.9rem;
-            color: #666;
-            font-style: italic;
-        }
-    </style>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <a href="../../../index.html" class="logo">Rithwik Nukala</a>
+    <div class="topbar">
+        <div class="wrap">
+            <a class="name" href="../../../index.html">Rithwik Nukala</a>
             <nav>
-                <ul>
-                    <li><a href="../../../index.html">Home</a></li>
-                    <li><a href="../../../projects.html">Projects</a></li>
-                    <li><a href="../../../blog.html">Blog</a></li>
-                </ul>
+                <a class="extra" href="../../../index.html#news">News</a>
+                <a href="../../../index.html#projects">Projects</a>
+                <a href="../../../index.html#writing">Writing</a>
+                <a class="extra" href="../../../index.html#interests">Interests</a>
+                <a href="../../../assets/pdf/Rithwik_Nukala_Resume.pdf">CV</a>
+                <button class="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></svg></button>
             </nav>
         </div>
-    </header>
+    </div>
 
-    <div class="container">
-        <article>
+    <main class="wrap">
+        <article class="figures-70">
             <h1>NeRF Tutorial</h1>
             <div class="meta">
                 By Rithwik Nukala • January 8, 2026
@@ -541,11 +357,21 @@ def render_rays(network_fn, rays_o, rays_d, near, far, N_samples, device, rand=F
                 <img src="training_step_950.png" alt="Training: Iteration 950">
                 <figcaption>Figure 8: Training: Iteration 950</figcaption>
             </figure>
-            
+
+            <a href="../../../index.html#writing" class="back-link">← All writing</a>
         </article>
-    </div>
+    </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+    <footer>
+        <div class="wrap">
+            <p>&copy; 2026 Rithwik Nukala</p>
+            <p>Layout after <a href="https://jaisharmz.github.io/">Jai Sharma</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</p>
+        </div>
+    </footer>
+
+    <script src="../../../assets/site.js"></script>
 </body>
 </html>

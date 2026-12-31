@@ -5,270 +5,227 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Rithwik Nukala - UC Berkeley student studying Applied Math and Data Science">
     <title>Rithwik Nukala</title>
-
-    <style>
-        /* Reset and base styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Poppins", sans-serif;
-        }
-
-        body {
-            color: #333;
-            background-color: #f9fafb;
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        img {
-            max-width: 100%;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        /* Header */
-        header {
-            background-color: #0f62fe;
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        header .logo {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: white;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 1.5rem;
-        }
-
-        header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        nav a {
-            color: white;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #cfd8ff;
-        }
-
-        nav a.active {
-            color: #cfd8ff;
-            border-bottom: 2px solid white;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #0f62fe, #4081ff);
-            color: white;
-            text-align: center;
-            padding: 5rem 1rem;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-button {
-            background-color: white;
-            color: #0f62fe;
-            padding: 0.75rem 1.5rem;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background-color: #e6e9ff;
-            transform: translateY(-2px);
-        }
-
-        /* About Section */
-        .about {
-            padding: 4rem 1rem;
-            background-color: #ffffff;
-        }
-
-        .about h2 {
-            color: #0f62fe;
-            margin-bottom: 1.5rem;
-            font-size: 2rem;
-            text-align: center;
-        }
-
-        .about p {
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            font-size: 1.1rem;
-            text-align: center;
-        }
-
-        /* Interests Section */
-        .interests {
-            padding: 4rem 1rem;
-            background-color: #eef3ff;
-        }
-
-        .interests h2 {
-            text-align: center;
-            color: #0f62fe;
-            margin-bottom: 2rem;
-            font-size: 2rem;
-        }
-
-        .interests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .interest-item {
-            background-color: #ffffff;
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
-            text-align: center;
-        }
-
-        .interest-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .interest-item h3 {
-            margin: 1rem 0;
-            color: #0f62fe;
-        }
-
-        .interest-item p {
-            color: #555;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #0f62fe;
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-        }
-
-        .footer-links,
-        .social-media {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        footer a {
-            color: #cfd8ff;
-            transition: color 0.3s;
-        }
-
-        footer a:hover {
-            color: white;
-        }
-
-        footer p {
-            font-size: 0.9rem;
-        }
-    </style>
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <a href="index.html" class="logo">Rithwik Nukala</a>
+    <div class="topbar">
+        <div class="wrap">
+            <a class="name" href="#top">Rithwik Nukala</a>
             <nav>
-                <ul>
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                </ul>
+                <a class="extra" href="#news">News</a>
+                <a href="#projects">Projects</a>
+                <a href="#writing">Writing</a>
+                <a class="extra" href="#interests">Interests</a>
+                <a href="assets/pdf/Rithwik_Nukala_Resume.pdf">CV</a>
+                <button class="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></svg></button>
             </nav>
         </div>
-    </header>
+    </div>
 
-    <main>
+    <main class="wrap home" id="top">
 
-        <section class="hero">
-            <div class="container">
-                <img src="Rithwik_Tahoe.jpg" alt="Rithwik Nukala" style="width: 200px; height: 200px; border-radius: 50%; margin-bottom: 1.5rem; object-fit: cover; border: 4px solid white;">
-                <h1>Hi, I'm Rithwik Nukala</h1>
-                <p>UC Berkeley student studying Applied Math and Data Science</p>
+        <header class="intro">
+            <div>
+                <h1>Rithwik Nukala</h1>
+                <p class="affil">Applied Math and Data Science, UC Berkeley</p>
+                <p class="bio">I am a student at UC Berkeley studying Applied Math and Data Science. I am interested in exploring the intersection of math and computer science, specifically in graphics and ML.</p>
+                <ul class="slashed">
+                    <li><a href="mailto:rithwikn05@gmail.com">Email</a></li>
+                    <li><a href="assets/pdf/Rithwik_Nukala_Resume.pdf">CV</a></li>
+                    <li><a href="https://github.com/rithwikn05">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/rithwik-nukala">LinkedIn</a></li>
+                </ul>
             </div>
+            <img class="portrait" src="assets/rithwik.jpg" width="176" height="176" alt="Rithwik Nukala in front of a mountain lake">
+        </header>
+
+        <section id="news">
+            <h2>News</h2>
+            <ul class="news">
+                <li><span class="when">Dec 2026</span><span class="what">Released <a href="projects/chronicle/chronicle.html">Chronicle</a>, an open world made in Unity, with a film and a download.</span></li>
+                <li><span class="when">Dec 2026</span><span class="what">Wrote about <a href="blog/graphics/chronicle/building-chronicle.html">how Chronicle was built</a>, from a simulated stream to traced light.</span></li>
+                <li><span class="when">Dec 2026</span><span class="what">Posted a short story, <a href="blog/stories/seen-from-the-ridge.html">Seen from the Ridge</a>.</span></li>
+                <li><span class="when">Nov 2026</span><span class="what">Posted <a href="blog/philosophy/musings-on-living.html">Musings on Living</a>.</span></li>
+                <li><span class="when">Aug 2026</span><span class="what">Finished a tool that approximates the <a href="projects/medial-axis/medial-axis-3d.html">3D medial axis</a> of a mesh.</span></li>
+                <li><span class="when">Apr 2026</span><span class="what">Triangulated 1,000,000 points with <a href="projects/delaunay/delaunay-triangulation.html">Delaunay triangulation</a> for CS 274.</span></li>
+                <li><span class="when">Jan 2026</span><span class="what">Posted from-scratch tutorials on the <a href="blog/ml/transformers_scratch/transformers_scratch_tutorial.html">Transformer</a> and <a href="blog/graphics/NeRF_scratch/nerf-scratch.html">NeRF</a>.</span></li>
+                <li><span class="when">Oct 2025</span><span class="what">Won Amazon's Annapurna Labs Grand Prize at <a href="https://github.com/rithwikn05/CalHacks12">CalHacks 12.0</a>.</span></li>
+                <li><span class="when">Aug 2025</span><span class="what">Started research on steering LLMs through the MATS program.</span></li>
+            </ul>
         </section>
 
-        <section class="about">
-            <div class="container">
-                <h2>About Me</h2>
-                <p>My name is Rithwik Nukala and I am a student at UC Berkeley studying Applied Math and Data Science. I am interested in exploring the intersection of math and computer science, specifically in graphics and ML.</p>
-            </div>
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul>
+                <li class="entry">
+                    <a class="thumb" href="projects/chronicle/chronicle.html" tabindex="-1"><img src="assets/thumbs/chronicle.jpg" alt="Cathedral with a golden dome above a town by the sea, in the game Chronicle" loading="lazy"></a>
+                    <div>
+                        <p class="title"><a href="projects/chronicle/chronicle.html">Chronicle</a></p>
+                        <p class="meta">Dec 2026 – Present · Open-World Game</p>
+                        <p class="desc">An open world to explore on foot, set in a world I made up. Eight kingdoms with 113 cities, towns and forts, each people with its own way of building, joined by portals and surrounded by forests, rivers and mountains.</p>
+                        <ul class="slashed"><li><a href="projects/chronicle/chronicle.html">Film &amp; download</a></li><li>Unity 6</li><li>C#</li><li>Open World</li></ul>
+                    </div>
+                </li>
+                <li class="entry">
+                    <a class="thumb" href="projects/medial-axis/medial-axis-3d.html" tabindex="-1"><img src="assets/thumbs/medial-axis.jpg" alt="Orange medial-axis sheets inside a transparent 3D mesh" loading="lazy"></a>
+                    <div>
+                        <p class="title"><a href="projects/medial-axis/medial-axis-3d.html">3D Medial Axis Approximation</a></p>
+                        <p class="meta">May 2026 – Aug 2026 · Computational Geometry</p>
+                        <p class="desc">A C++17 tool that extracts an approximate medial-axis sheet complex from a closed triangle mesh. It builds a 3D Delaunay tetrahedralization of surface samples with robust predicates, keeps the interior Voronoi polygons supported by inward poles, and assembles them into sheets with seams and junctions. On the Fertility model it recovers 30,146 sheet triangles from 11,602 Voronoi polygons.</p>
+                        <ul class="slashed"><li><a href="projects/medial-axis/medial-axis-3d.html">Results &amp; write-up</a></li><li><a href="https://github.com/rithwikn05/medial-axis-3D">GitHub</a></li><li>C++17</li><li>CUDA</li><li>Voronoi Diagrams</li></ul>
+                    </div>
+                </li>
+                <li class="entry">
+                    <a class="thumb" href="projects/delaunay/delaunay-triangulation.html" tabindex="-1"><img src="assets/thumbs/delaunay.jpg" alt="Close-up of a Delaunay triangulation of 10,000 random points" loading="lazy"></a>
+                    <div>
+                        <p class="title"><a href="projects/delaunay/delaunay-triangulation.html">Delaunay Triangulation</a></p>
+                        <p class="meta">Apr 2026 · CS 274 Computational Geometry</p>
+                        <p class="desc">Incremental-insertion Delaunay triangulation built on Guibas–Stolfi quad-edges, comparing two point-location strategies: a walking search and a History DAG. With randomized insertion, the History DAG triangulates 1,000,000 points in about 11 minutes, while the walking method doesn't finish within 30, and it cuts orientation-test calls by 94%.</p>
+                        <ul class="slashed"><li><a href="projects/delaunay/delaunay-triangulation.html">Results &amp; write-up</a></li><li><a href="https://github.com/rithwikn05/Delaunay-Triangulation-Project">GitHub</a></li><li>Computational Geometry</li><li>Python</li><li>Algorithms</li></ul>
+                    </div>
+                </li>
+                <li class="entry">
+                    <a class="thumb" href="https://github.com/rithwikn05/CalHacks12" tabindex="-1">1.74×</a>
+                    <div>
+                        <p class="title"><a href="https://github.com/rithwikn05/CalHacks12">CalHacks 12.0: Annapurna Labs Grand Prize</a></p>
+                        <p class="meta">Oct 2025 · Machine Learning Researcher</p>
+                        <p class="desc">Won Amazon's Annapurna Labs Grand Prize for an LLM pruning and quantization pipeline that delivered a 1.74× speedup on Gemma3-270M. Also built a custom 70M-parameter model for a chain-of-thought system that improves context through recursive inference.</p>
+                        <ul class="slashed"><li><a href="https://github.com/rithwikn05/CalHacks12">GitHub</a></li><li>LLM Efficiency</li><li>Pruning</li><li>Quantization</li></ul>
+                    </div>
+                </li>
+                <li class="entry">
+                    <div class="thumb">Steering</div>
+                    <div>
+                        <p class="title">MATS: Latent Space Steering</p>
+                        <p class="meta">Aug 2025 – Oct 2025 · AI Safety and Alignment Researcher</p>
+                        <p class="desc">Research through the MATS program. Formulated an algorithm that boosts specialist LLM behavior by manipulating the model's latent space, with no finetuning, and designed vector steering techniques that give nuanced emotional control beyond binary responses.</p>
+                        <ul class="slashed"><li>AI Safety</li><li>Alignment</li><li>LLMs</li></ul>
+                    </div>
+                </li>
+                <li class="entry">
+                    <a class="thumb" href="https://github.com/rithwikn05/Vertex" tabindex="-1">Vertex</a>
+                    <div>
+                        <p class="title"><a href="https://github.com/rithwikn05/Vertex">Vertex Game Engine</a></p>
+                        <p class="meta">May 2025 – Jul 2025 · Lead Developer</p>
+                        <p class="desc">A 3D graphics engine written in C++ with a custom rendering backend, physics engine, and math library. Performance work includes spatial partitioning, frustum culling, and batch rendering.</p>
+                        <ul class="slashed"><li><a href="https://github.com/rithwikn05/Vertex">GitHub</a></li><li>C++</li><li>Graphics</li><li>Physics</li></ul>
+                    </div>
+                </li>
+            </ul>
         </section>
 
-        <section class="interests">
-            <div class="container">
-                <h2>Areas of Interest</h2>
-                <div class="interests-grid">
-                    <div class="interest-item">
-                        <h3>Computer Graphics</h3>
-                        <p>Exploring rendering techniques, visualization, and the mathematics behind graphics</p>
+        <section id="writing">
+            <h2>Writing</h2>
+            <p class="lead">My goals for this blog are simple. I intend to use this space to explore my current interests and discover new ones. I am documenting this journey for two reasons: to solidify my own understanding through writing, and to share that knowledge with others. I hope these posts serve as a resource for like-minded people curious about the same topics.</p>
+            <h3 id="graphics">Graphics</h3>
+            <ul>
+                <li class="entry">
+                    <a class="thumb" href="blog/graphics/chronicle/building-chronicle.html" tabindex="-1"><img src="assets/thumbs/building-chronicle.jpg" alt="A rocky stream between redwoods in the game Chronicle" loading="lazy"></a>
+                    <div>
+                        <p class="title"><a href="blog/graphics/chronicle/building-chronicle.html">Building Chronicle</a></p>
+                        <p class="meta">December 31, 2026</p>
+                        <p class="desc">How my open world in Unity was made, with the pictures from along the way: a simulated stream, traced light, and three different causes behind one flickering picture.</p>
+                        <ul class="slashed"><li><a href="blog/graphics/chronicle/building-chronicle.html">Read</a></li><li>Real-Time Rendering</li></ul>
                     </div>
-                    <div class="interest-item">
-                        <h3>Machine Learning</h3>
-                        <p>Applying mathematical principles to build intelligent systems and models</p>
+                </li>
+                <li class="entry">
+                    <a class="thumb" href="blog/graphics/NeRF_scratch/nerf-scratch.html" tabindex="-1"><img src="assets/thumbs/nerf.jpg" alt="A yellow bulldozer rendered by the NeRF after 950 training steps" loading="lazy"></a>
+                    <div>
+                        <p class="title"><a href="blog/graphics/NeRF_scratch/nerf-scratch.html">NeRF From Scratch Tutorial</a></p>
+                        <p class="meta">January 8, 2026</p>
+                        <p class="desc">An in-depth walkthrough of building Neural Radiance Fields from scratch. Learn how to implement volumetric rendering, ray casting, and coordinate encoding to synthesize novel 3D views.</p>
+                        <ul class="slashed"><li><a href="blog/graphics/NeRF_scratch/nerf-scratch.html">Read</a></li><li>Computer Vision</li></ul>
                     </div>
-                    <div class="interest-item">
-                        <h3>Applied Mathematics</h3>
-                        <p>Using mathematical theory to solve real-world computational problems</p>
+                </li>
+            </ul>
+            <h3 id="ml">Machine learning</h3>
+            <ul>
+                <li class="entry">
+                    <a class="thumb" href="blog/ml/transformers_scratch/transformers_scratch_tutorial.html" tabindex="-1"><img src="assets/thumbs/transformer.jpg" alt="Part of the Transformer architecture diagram" loading="lazy"></a>
+                    <div>
+                        <p class="title"><a href="blog/ml/transformers_scratch/transformers_scratch_tutorial.html">Transformer From Scratch Tutorial</a></p>
+                        <p class="meta">January 5, 2026</p>
+                        <p class="desc">A comprehensive, step-by-step guide to implementing the Transformer architecture in PyTorch. Dive deep into Byte-Pair Encoding, Multi-Head Attention, and the full Encoder-Decoder structure.</p>
+                        <ul class="slashed"><li><a href="blog/ml/transformers_scratch/transformers_scratch_tutorial.html">Read</a></li></ul>
                     </div>
-                </div>
-            </div>
+                </li>
+            </ul>
+            <h3 id="math-cs">Math and computer science</h3>
+            <ul>
+                <li class="entry">
+                    <a class="thumb" href="blog/math-cs/complexdynamics/complexodynamics-blog.html" tabindex="-1"><img src="assets/thumbs/complexodynamics.jpg" alt="A graph of entropy rising in a line while complexity rises and falls" loading="lazy"></a>
+                    <div>
+                        <p class="title"><a href="blog/math-cs/complexdynamics/complexodynamics-blog.html">The First Law of Complexodynamics: A Blog Review</a></p>
+                        <p class="meta">December 31, 2025</p>
+                        <p class="desc">Understanding why "complexity" follows a concave down parabola while entropy follows a linear increasing function, using Kolmogorov complexity.</p>
+                        <ul class="slashed"><li><a href="blog/math-cs/complexdynamics/complexodynamics-blog.html">Read</a></li></ul>
+                    </div>
+                </li>
+            </ul>
+            <h3 id="philosophy">Philosophy</h3>
+            <p class="note">I hope to explore Eastern and Western philosophies.</p>
+            <ul>
+                <li class="entry">
+                    <a class="thumb" href="blog/philosophy/musings-on-living.html" tabindex="-1">Living</a>
+                    <div>
+                        <p class="title"><a href="blog/philosophy/musings-on-living.html">Musings on Living</a></p>
+                        <p class="meta">November 15, 2026</p>
+                        <p class="desc">From wanting to escape a crowded room to asking what "living" means once survival is no longer the shared experience: creators, escapees, and the search for an answer.</p>
+                        <ul class="slashed"><li><a href="blog/philosophy/musings-on-living.html">Read</a></li></ul>
+                    </div>
+                </li>
+                <li class="entry">
+                    <a class="thumb" href="blog/philosophy/advaita-vedanta-review.html" tabindex="-1">Advaita</a>
+                    <div>
+                        <p class="title"><a href="blog/philosophy/advaita-vedanta-review.html">Reflections on Advaita Vedanta</a></p>
+                        <p class="meta">January 2, 2026</p>
+                        <p class="desc">Exploring the nature of reality, the "movie" analogy of life, and the journey of seeing the Self in all beings.</p>
+                        <ul class="slashed"><li><a href="blog/philosophy/advaita-vedanta-review.html">Read</a></li></ul>
+                    </div>
+                </li>
+            </ul>
+            <h3 id="stories">Stories</h3>
+            <p class="note">Short fiction.</p>
+            <ul>
+                <li class="entry">
+                    <a class="thumb" href="blog/stories/seen-from-the-ridge.html" tabindex="-1">The Ridge</a>
+                    <div>
+                        <p class="title"><a href="blog/stories/seen-from-the-ridge.html">Seen from the Ridge</a></p>
+                        <p class="meta">December 8, 2026</p>
+                        <p class="desc">An aging traveler bound for the Last City and a starving young woman who knows the woods strike a deal: she guides him, he shares what he has.</p>
+                        <ul class="slashed"><li><a href="blog/stories/seen-from-the-ridge.html">Read</a></li><li><a href="blog/stories/seen-from-the-ridge.pdf">PDF</a></li></ul>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="interests">
+            <h2>Interests</h2>
+            <ul class="rows">
+                <li><strong>Computer Graphics</strong>. Exploring rendering techniques, visualization, and the mathematics behind graphics.</li>
+                <li><strong>Machine Learning</strong>. Applying mathematical principles to build intelligent systems and models.</li>
+                <li><strong>Applied Mathematics</strong>. Using mathematical theory to solve real-world computational problems.</li>
+            </ul>
         </section>
 
     </main>
 
+
     <footer>
-        <div class="container">
-            <div class="social-media">
-                <a href="https://github.com/rithwikn05">GitHub</a>
-                <a href="https://www.linkedin.com/in/rithwik-nukala">LinkedIn</a>
-                <a href="mailto:rithwikn05@gmail.com">Email</a>
-            </div>
-            <p>&copy; 2025 Rithwik Nukala. All rights reserved.</p>
+        <div class="wrap">
+            <p>&copy; 2026 Rithwik Nukala</p>
+            <p>Layout after <a href="https://jaisharmz.github.io/">Jai Sharma</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</p>
         </div>
     </footer>
 
+    <script src="assets/site.js"></script>
 </body>
 </html>

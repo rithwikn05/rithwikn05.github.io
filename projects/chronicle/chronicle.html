@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chronicle is an open world to explore on foot: eight kingdoms, 113 cities, towns and forts, forests, rivers and mountains. Free download for Windows.">
+    <title>Chronicle - Rithwik Nukala</title>
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="wrap">
+            <a class="name" href="../../index.html">Rithwik Nukala</a>
+            <nav>
+                <a class="extra" href="../../index.html#news">News</a>
+                <a href="../../index.html#projects">Projects</a>
+                <a href="../../index.html#writing">Writing</a>
+                <a class="extra" href="../../index.html#interests">Interests</a>
+                <a href="../../assets/pdf/Rithwik_Nukala_Resume.pdf">CV</a>
+                <button class="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></svg></button>
+            </nav>
+        </div>
+    </div>
+
+    <main class="wrap">
+        <article>
+            <h1>Chronicle</h1>
+            <div class="meta">
+                Dec 2026 – Present · Unity 6 · C# · Open world ·
+                <a href="#download" class="link-blue">Download for Windows</a>
+            </div>
+
+            <p>Chronicle is an open world to explore on foot, set in a world I made up. There are no quests and nothing to win. You walk through cities, forests and mountains, and portals take you from one town to the next. How it was made is in <a href="../../blog/graphics/chronicle/building-chronicle.html" class="link-blue">this post</a>.</p>
+
+            <div class="film">
+                <iframe src="https://www.youtube.com/embed/ehnUqYMMFdM" title="Chronicle: a tour of the world" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <h2 id="download">Download</h2>
+            <a class="download" href="https://github.com/rithwikn05/rithwikn05.github.io/releases/latest/download/Chronicle.zip">Download for Windows (1.1 GB)</a>
+            <p class="download-note">Free, no installation. Early version: more is still being added.</p>
+            <ol>
+                <li>Download the zip file and extract all of it.</li>
+                <li>Open the <code>Chronicle</code> folder and start <code>World.exe</code>.</li>
+                <li>Windows may warn that the publisher is unknown. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+            </ol>
+            <div class="definition">
+                <strong>You need a strong gaming PC</strong>
+                So far the game has only been tested on one PC: Windows 11, RTX 4080 with 16 GB, Core i7-13700K and 32 GB of memory. It has not been tuned for speed yet, so expect it to run slowly on weaker machines.
+            </div>
+
+            <h2>Controls</h2>
+            <div class="table-wrap">
+                <table class="text-table">
+                    <thead>
+                        <tr><th>Key</th><th>What it does</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>W A S D, mouse</td><td>Walk and look around</td></tr>
+                        <tr><td>Shift</td><td>Run</td></tr>
+                        <tr><td>Space</td><td>Jump</td></tr>
+                        <tr><td>Scroll wheel</td><td>Zoom</td></tr>
+                        <tr><td>E</td><td>Use a portal, when you stand by its arch</td></tr>
+                        <tr><td>M</td><td>Open the map, from a single street to the whole world</td></tr>
+                        <tr><td>R</td><td>Back to the start</td></tr>
+                        <tr><td>H</td><td>Show the keys</td></tr>
+                        <tr><td>Esc, then Q</td><td>Quit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>The World</h2>
+            <p>The world has eight kingdoms with 113 cities, towns and forts between them. Each people builds in its own way, and each capital has one great building at its heart.</p>
+            <div class="figure-grid wide">
+                <figure>
+                    <img src="saryn.jpg" alt="White stone cathedral with a golden dome above a dense town by the sea" loading="lazy">
+                    <figcaption>Saryn: white stone and golden domes by the sea</figcaption>
+                </figure>
+                <figure>
+                    <img src="ostreva.jpg" alt="Dark Gothic cathedral with a tall spire above dark roofs" loading="lazy">
+                    <figcaption>Ostreva: dark Gothic towers</figcaption>
+                </figure>
+                <figure>
+                    <img src="caldor.jpg" alt="Pale stone hall with three towers among red-roofed houses" loading="lazy">
+                    <figcaption>Caldor: pale stone and red roofs</figcaption>
+                </figure>
+                <figure>
+                    <img src="hrimgard.jpg" alt="Steep timber hall with the low sun behind it" loading="lazy">
+                    <figcaption>Hrimgard: timber halls under the mountains</figcaption>
+                </figure>
+                <figure>
+                    <img src="lirathe.jpg" alt="Shell-shaped wooden building on stilts above the water" loading="lazy">
+                    <figcaption>Lirathe: woven wood on stilts over the water</figcaption>
+                </figure>
+                <figure>
+                    <img src="kharvess.jpg" alt="Tower of weathered sandstone above rock dwellings" loading="lazy">
+                    <figcaption>Kharvess: homes and towers of sandstone</figcaption>
+                </figure>
+                <figure>
+                    <img src="nhar.jpg" alt="Cathedral of dark basalt columns lit from below at night" loading="lazy">
+                    <figcaption>Nhar: basalt columns in lasting night</figcaption>
+                </figure>
+                <figure>
+                    <img src="grimmar.jpg" alt="Entrance of a dark hall between hanging baskets of fire" loading="lazy">
+                    <figcaption>Grimmar: dark halls lit by fire</figcaption>
+                </figure>
+            </div>
+
+            <h3>Between the Cities</h3>
+            <div class="figure-grid wide">
+                <figure>
+                    <img src="forest.jpg" alt="Sunlight falling through tall conifers onto a grassy slope" loading="lazy">
+                    <figcaption>Low sun in the forest</figcaption>
+                </figure>
+                <figure>
+                    <img src="traveller.jpg" alt="A traveller in a long coat walking across a meadow towards a forest" loading="lazy">
+                    <figcaption>The traveller you walk as</figcaption>
+                </figure>
+            </div>
+
+            <h2>Credits</h2>
+            <ul>
+                <li>Film music: "The Great Sea" by <a href="https://www.scottbuckley.com.au" class="link-blue">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" class="link-blue">CC BY 4.0</a>, shortened</li>
+                <li>Scans of bark, leaves, rock, ground and cloth: <a href="https://polyhaven.com" class="link-blue">Poly Haven</a> and <a href="https://ambientcg.com" class="link-blue">ambientCG</a> (CC0)</li>
+                <li>Base body of the traveller: <a href="http://www.makehumancommunity.org" class="link-blue">MakeHuman</a> (CC0)</li>
+                <li>Pinecones: <a href="https://github.com/princeton-vl/infinigen" class="link-blue">Infinigen</a></li>
+                <li>Made with Unity</li>
+            </ul>
+
+            <a href="../../index.html#projects" class="back-link">← All projects</a>
+        </article>
+    </main>
+
+
+    <footer>
+        <div class="wrap">
+            <p>&copy; 2026 Rithwik Nukala</p>
+            <p>Layout after <a href="https://jaisharmz.github.io/">Jai Sharma</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</p>
+        </div>
+    </footer>
+
+    <script src="../../assets/site.js"></script>
+</body>
+</html>

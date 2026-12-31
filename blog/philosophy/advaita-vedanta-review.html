@@ -3,221 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="These are my personal notes and reflections on the philosophy of Advaita Vedanta which I jotted down as I watched Swami Sarvapriyananda and after having">
     <title>Advaita Vedanta - Rithwik Nukala</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-    <style>
-        /* --- GLOBAL STYLES --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Poppins", sans-serif;
-        }
-
-        body {
-            color: #333;
-            background-color: #f9fafb; /* Light Gray Background */
-            line-height: 1.7;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* --- HEADER STYLES --- */
-        header {
-            background-color: #0f62fe; /* Blue Header */
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        header .logo {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: white;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 1.5rem;
-        }
-
-        header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 1100px;
-        }
-
-        nav a {
-            color: white;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #cfd8ff;
-        }
-
-        /* --- ARTICLE CARD STYLES --- */
-        article {
-            background: white;
-            padding: 3rem 2.5rem;
-            margin: 2rem auto;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        /* Typography */
-        h1 {
-            color: #0f62fe;
-            margin-bottom: 0.5rem;
-            font-size: 2.3rem;
-            line-height: 1.3;
-        }
-
-        .meta {
-            color: #666;
-            margin-bottom: 2.5rem;
-            font-size: 0.95rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 2px solid #eef3ff;
-        }
-
-        h2 {
-            color: #0f62fe;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-        }
-
-        h3 {
-            color: #0843b3;
-            margin-top: 2rem;
-            margin-bottom: 0.8rem;
-            font-size: 1.4rem;
-        }
-
-        p {
-            margin-bottom: 1.2rem;
-            font-size: 1.05rem;
-        }
-
-        ul, ol {
-            margin-left: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        li {
-            margin-bottom: 0.7rem;
-            font-size: 1.05rem;
-        }
-
-        strong {
-            color: #0f62fe;
-            font-weight: 600;
-        }
-
-        em {
-            font-style: italic;
-            color: #555;
-        }
-
-        /* Blockquotes */
-        blockquote {
-            background-color: #f9fafb;
-            border-left: 4px solid #0f62fe;
-            padding: 1.5rem;
-            margin: 2rem 0;
-            font-style: italic;
-        }
-
-        /* Figures/Images */
-        figure {
-            margin: 2rem 0;
-            text-align: center;
-        }
-
-        figure img {
-            max-width: 80%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        figure caption {
-            margin-top: 10px;
-            font-size: 0.9rem;
-            color: #666;
-            font-style: italic;
-        }
-
-        /* Links inside article */
-        article a {
-            color: #0f62fe;
-            border-bottom: 1px dotted #0f62fe;
-        }
-        
-        article a:hover {
-            color: #0043ce;
-        }
-
-        /* Back Link */
-        .back-link {
-            display: inline-block;
-            color: #0f62fe;
-            margin-top: 2rem;
-            font-weight: 600;
-            transition: color 0.3s;
-            border: none;
-        }
-
-        .back-link:hover {
-            color: #0843b3;
-        }
-
-        /* --- FOOTER STYLES --- */
-        footer {
-            background-color: #0f62fe;
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-            margin-top: 3rem;
-        }
-        
-        footer a { color: #cfd8ff; }
-        footer a:hover { color: white; }
-    </style>
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <a href="../../index.html" class="logo">Rithwik Nukala</a>
+    <div class="topbar">
+        <div class="wrap">
+            <a class="name" href="../../index.html">Rithwik Nukala</a>
             <nav>
-                <ul>
-                    <li><a href="../../index.html">Home</a></li>
-                    <li><a href="../../projects.html">Projects</a></li>
-                    <li><a href="../../blog.html">Blog</a></li>
-                </ul>
+                <a class="extra" href="../../index.html#news">News</a>
+                <a href="../../index.html#projects">Projects</a>
+                <a href="../../index.html#writing">Writing</a>
+                <a class="extra" href="../../index.html#interests">Interests</a>
+                <a href="../../assets/pdf/Rithwik_Nukala_Resume.pdf">CV</a>
+                <button class="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></svg></button>
             </nav>
         </div>
-    </header>
+    </div>
 
-    <div class="container">
+    <main class="wrap">
         <article>
             <h1>Advaita Vedanta: Reflections & Notes</h1>
             <div class="meta">January 2, 2026 • Philosophy</div>
@@ -317,14 +130,18 @@
 
             <p>Whether it is Christianity teaching that control is an illusion (surrender to God) or Vedanta teaching that the separate self is an illusion, the path moves toward the same goal: clearing the mind to remember who we truly are.</p>
 
-            <a href="../../blog.html" class="back-link">← Back to Blog</a>
+            <a href="../../index.html#writing" class="back-link">← All writing</a>
         </article>
-    </div>
+    </main>
+
 
     <footer>
-        <div class="container">
-            <p>&copy; 2026 Rithwik Nukala. All rights reserved.</p>
+        <div class="wrap">
+            <p>&copy; 2026 Rithwik Nukala</p>
+            <p>Layout after <a href="https://jaisharmz.github.io/">Jai Sharma</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</p>
         </div>
     </footer>
+
+    <script src="../../assets/site.js"></script>
 </body>
 </html>
